@@ -15,10 +15,7 @@ Cet exemple, basé sur du code C++, permet de dérouler entièrement les phases 
 
 ### Systeme d'exploitation et compilateur
 
-* Linux. La plupart des linux courants (CentOs, Debian, Fedora ...) conviennent
-* gcc: l
-* make: 
-* 
+- Linux. La plupart des linux courants (CentOs, Debian, Fedora ...) conviennent
 - gcc : la version utilisée pour cet exemple est 4.8.5
 - make: GNU Make 3.82
 - sonarQube 5.6.6
@@ -32,12 +29,12 @@ Cet exemple, basé sur du code C++, permet de dérouler entièrement les phases 
 ## Installation
 
 Se placer sur un répertoire de travail
-$ git clone https://github.com/ExemplesDev/Calcul_Aires.git
+`$ git clone https://github.com/ExemplesDev/Calcul_Aires.git`
 
 Lancer le Makefile
-$ make
+`$ make`
 
-Ces executables devraient avoir été générés sous le répertoire build/ :
+Ces exécutables devraient avoir été générés sous le répertoire build/ :
 
 ```
 [user@localhost Calcul_Aires]$ ls -al build/
@@ -53,18 +50,18 @@ drwxrwxr-x 6 user user    4096 nov.  28 18:34 ..
 ## Usage
 
 * Executer le programme principal: 
-$ /build/calcul_aires
+`$ /build/calcul_aires`
 * Executer les tests unitaires
-$ ./build/test_Rectangle
-$ ./build/test_Triangle
+`$ ./build/test_Rectangle`
+`$ ./build/test_Triangle`
 * Nettoyer les répertoires des binaires, fichiers objects et temporaires:
-$ make clean
+`$ make clean`
 
 ## Utilisation de sonarQube
 
 * lancer les outils Qualité et sonarQube:
-$ make sonar
+`$ make sonar`
 * obtenir le tableau de bord sonarQube généré:
-$ lancer un navigateur et aller sur cette adresse locale: http://localhost:9000/sonar/
+lancer un navigateur et aller sur cette adresse locale: http://localhost:9000/sonar/
 
 
