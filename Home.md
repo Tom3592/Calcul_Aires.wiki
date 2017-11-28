@@ -29,6 +29,7 @@ Cet exemple, basé sur du code C++, permet de dérouler entièrement les phases 
 ## Installation
 
 Se placer sur un répertoire de travail
+
 `$ git clone https://github.com/ExemplesDev/Calcul_Aires.git`
 
 Lancer le Makefile
@@ -47,13 +48,13 @@ drwxrwxr-x 6 user user    4096 nov.  28 18:34 ..
 -rwxrwxr-x 1 user user 1211376 nov.  28 18:35 test_Triangle
 ```
 
-## Usage
+## Lancement des exécutables
 
 * Executer le programme principal: 
 `$ /build/calcul_aires`
 * Executer les tests unitaires
 `$ ./build/test_Rectangle`
-`$ ./build/test_Triangle`
+et `$ ./build/test_Triangle`
 * Nettoyer les répertoires des binaires, fichiers objects et temporaires:
 `$ make clean`
 
