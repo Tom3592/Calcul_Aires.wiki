@@ -1,4 +1,4 @@
-# Calcul_Aires
+# Code C++ "Calcul des aires" : démonstration d'une analyse qualité logicielle avec sonarQube
 
 ## Objectifs
 
@@ -6,25 +6,24 @@ Cet exemple, basé sur du code C++, permet de dérouler entièrement les phases 
 
 * Développement ou modification de fichiers source C++ (.cpp et .h)
 * Edition de tests unitaires (basés sur le framework gtest)
-* Configuration de sonarQube
 * Lancement des outils qualité
 * Obtention du tableau de bord SonarQube
 
 
 ## Pre-requis
 
-### Systeme d'exploitation et compilateur
+Ces logiciels doivent avoir été installés et configurés (versions utilisées entre parenthèses)
 
-- Linux. La plupart des linux courants (CentOs, Debian, Fedora ...) conviennent
-- gcc : la version utilisée pour cet exemple est 4.8.5
-- make: GNU Make 3.82
-- sonarQube 5.6.6
-- sonar-scanner 3.0.3.778
-- cppcheck 1.80
-- valgrind 3.11.0
-- vera++ 1.3.0
-- rats 2.4
-- gcovr 3.3
+- Linux. La plupart des linux courants (CentOs, Debian, Fedora ...) conviennent (CentOS 7)
+- gcc (4.8.5)
+- GNU Make (3.82)
+- sonarQube (5.6.6)
+- sonar-scanner (3.0.3.778)
+- cppcheck (1.80)
+- valgrind (3.11.0)
+- vera++ (1.3.0)
+- rats (2.4)
+- gcovr (3.3)
 
 ## Installation
 
@@ -48,7 +47,7 @@ drwxrwxr-x 6 user user    4096 nov.  28 18:34 ..
 -rwxrwxr-x 1 user user 1211376 nov.  28 18:35 test_Triangle
 ```
 
-## Lancement des exécutables
+## Lancement du programme principal et des 2 tests unitaires
 
 * Executer le programme principal: 
 `$ /build/calcul_aires`
