@@ -50,7 +50,7 @@ Relancer l'analyse avec un export d'un fichier xml par test unitaire:
 
 ## sonar-scanner
 
-préparer le fichier:
+préparer le fichier sonar-project.properties:
 
 ```
 
