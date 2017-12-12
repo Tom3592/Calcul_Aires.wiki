@@ -82,4 +82,6 @@ sonar.cxx.coverage.reportPath=gcovr-report.xml
 
 Explorateur internet (par exemplefirefox) : adresse locale : [http://localhost:9000/dashboard?id=Calcul_Aires&did=1](http://localhost:9000/dashboard?id=Calcul_Aires&did=1)
 
+![Tableau de bord SonarQube](https://user-images.githubusercontent.com/34059576/33892754-ea88365c-df59-11e7-9116-0322cb491aac.png)
+
 
