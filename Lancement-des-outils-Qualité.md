@@ -8,6 +8,11 @@
 
 `$ git clone https://github.com/ExemplesDev/Calcul_Aires.git`
 
+`$ cppcheck --enable=all --suppress=missingIncludeSystem --check-config ./src
+ $ cppcheck --enable=all --suppress=missingIncludeSystem ./src 2> cppcheck-report.xml`
+
+
+
 
 ## rats
 
