@@ -42,5 +42,40 @@ Relancer l'analyse avec un export du fichier xml:
 
 ## valgrind
 
+Relancer l'analyse avec un export d'un fichier xml par test unitaire:
+
+`$ valgrind --xml=yes --xml-file=valgrind-report_rectangle.xml --leak-check=full --show-leak-kinds=all ./build/test_Rectangle`
+
+`$ valgrind --xml=yes --xml-file=valgrind-report_triangle.xml --leak-check=full --show-leak-kinds=all ./build/test_Triangle`
+
 ## sonar-scanner
+
+préparer le fichier:
+
+```
+
+# required metadata
+sonar.projectKey=Calcul_Aires
+sonar.projectName=Calcul_Aires
+sonar.projectVersion=1.0
+sonar.language=c++
+sonar.profile=Sonar way
+
+# path to source directories (required)
+# sonar.projectDescription=Calcul_Aires - Demo
+sonar.sources=src
+sonar.cxx.include_directories=src/lib
+sonar.tests=tests/unittests
+
+# paths to the reports
+sonar.cxx.cppcheck.reportPath=cppcheck-report.xml
+sonar.cxx.rats.reportPath=rats-report.xml
+sonar.cxx.vera.reportPath=vera++-report.xml
+sonar.cxx.valgrind.reportPath=valgrind-report*.xml
+sonar.cxx.coverage.reportPath=gcovr-report.xml
+
+```
+
+`$ sonar-scanner`
+
 
