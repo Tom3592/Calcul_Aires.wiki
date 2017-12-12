@@ -12,7 +12,7 @@ Vérifier qu'aucun "include" ne manque:
 
 Lancer l'analyse avec un export du fichier xml:
 
-`$ cppcheck --enable=all --suppress=missingIncludeSystem ./src 2> cppcheck-report.xml`
+`$ cppcheck --enable=all --xml-version=2 --suppress=missingIncludeSystem ./src 2> cppcheck-report.xml`
 
 
 ## rats
