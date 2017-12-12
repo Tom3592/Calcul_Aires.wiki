@@ -6,19 +6,39 @@
 
 ## cppcheck
 
-`$ git clone https://github.com/ExemplesDev/Calcul_Aires.git`
+Vérifier qu'aucun "include" ne manque:
 
-`$ cppcheck --enable=all --suppress=missingIncludeSystem --check-config ./src
- $ cppcheck --enable=all --suppress=missingIncludeSystem ./src 2> cppcheck-report.xml`
+`$ cppcheck --enable=all --suppress=missingIncludeSystem --check-config ./src`
 
+Lancer l'analyse avec un export du fichier xml:
 
+`$ cppcheck --enable=all --suppress=missingIncludeSystem ./src 2> cppcheck-report.xml`
 
 
 ## rats
 
+Lancer l'analyse avec un export du fichier xml:
+
+`$ rats --xml -w 3 ./src > rats-report.xml`
+
 ## vera++
 
+Lancer l'analyse avec un export du fichier xml:
+
+`$ find $HOME/work/Calcul_Aires/src -name *.cpp -exec vera++ -c vera-report.xml {} \;`
+
 ## gcovr
+
+Après avoir lancé les tests unitaires, s'assurer que les fichiers nécéssaires à l'outil gcovr soient présents:
+
+`$ find . -name "*.gcno" ; find . -name "*.gcda" `
+
+Tester gcovr:
+`$ gcovr -r .`
+
+Relancer l'analyse avec un export du fichier xml:
+
+`$ gcovr -r . --xml -o gcovr-report.xml`
 
 ## valgrind
 
