@@ -9,14 +9,14 @@
 ** le détecter avec les messages de sonarQube
 ** corriger le bug
 
-## pre-requis
+## Pre-requis
 
 * la branche master a été téléchargée 
 * la compilation et les outils qualité fonctionnent
 * le tableau sonarQube a été deja crée
 
 
-## creation d'une branche temporaire et correction d'un bug
+## Creation d'une branche temporaire et correction d'un bug
 
 S'assurer que l'environnement git est à jour: `git status`
 Créer une branche et s'y placer: `git checkout -b des_corrections`
@@ -46,6 +46,8 @@ Vérifier qu'il n'y a pas de bugs majeurs dans le tableau de bord SonarQube:
 
 ` make sonar`
 
+![](https://user-images.githubusercontent.com/34059576/33943362-2dc47132-e019-11e7-8cde-14b746c6c317.png)
+
 Etiquetter cette configuration de fichiers dans une version "0.1" (qui sera "poussée" dans GitHub):
 ```
 $ git commit -a -m "correction de l aire du triangle"
@@ -61,7 +63,7 @@ $ git push origin 0.1
 
 Imaginons le développement d'une nouvelle fonctionnalité:
 
-1) ecrire le test unitaire: la fonction devrait retourner la valeur "0":
+ecrire le test unitaire: la fonction devrait retourner la valeur "0":
 
 _test_Triangle.cpp_:
 
@@ -91,12 +93,24 @@ int Triangle::nouvelleFonction () const {
 	return a*largeur;
 
 };
-
 ```
 
+Répéter les commandes ci-dessus: tous les tests unitaires sont OK !
 
+S'assurer que la génération est OK et que tous les tests unitaires se terminent avec succès:
+
+```
+$ make
+$ ./build/test_Triangle
+$ ./build/test_Rectangle
+$ make sonar
+```
 
 ## détection du bug dans sonarQube
+
+Le tableau de bord de sonarQube affiche 3 bugs majeurs:
+
+![](https://user-images.githubusercontent.com/34059576/33943378-35504d22-e019-11e7-88cb-90b330d5e04f.png)
 
 ## résolution du bug
 
