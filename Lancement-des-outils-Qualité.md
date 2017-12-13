@@ -3,6 +3,10 @@
 * lancer les outils d'analyse statique et dynamique sur le code C++ (seulement)
 * activer sonar-scanner pour batir le tableau de bord Qualité du projet
 
+Sources: 
+* https://github.com/SonarOpenCommunity/sonar-cxx/wiki/Code-checkers
+* https://github.com/SonarOpenCommunity/sonar-cxx/wiki/Supported-configuration-properties
+
 
 ## cppcheck
 
@@ -12,20 +16,20 @@ Vérifier qu'aucun "include" ne manque:
 
 Lancer l'analyse avec un export du fichier xml:
 
-`$ cppcheck --enable=all --xml-version=2 --suppress=missingIncludeSystem ./src 2> cppcheck-report.xml`
+`$ cppcheck --enable=all --xml-version=2 --suppress=missingIncludeSystem ./src 2> ./build/cppcheck-report.xml`
 
 
 ## rats
 
 Lancer l'analyse avec un export du fichier xml:
 
-`$ rats --xml -w 3 ./src > rats-report.xml`
+`$ rats --xml -w 3 ./src > ./build/rats-report.xml`
 
 ## vera++
 
 Lancer l'analyse avec un export du fichier xml:
 
-`$ find $HOME/work/Calcul_Aires/src -name *.cpp -exec vera++ -c vera-report.xml {} \;`
+`$ find src -regex ".*\.cpp\|.*\.h" | vera++ - -showrules -nodup |& vera++Report2checkstyleReport.perl > ./build/vera-report.xml`
 
 ## gcovr
 
@@ -38,17 +42,17 @@ Tester gcovr:
 
 Relancer l'analyse avec un export du fichier xml:
 
-`$ gcovr -r . --xml -o gcovr-report.xml`
+`$ gcovr -r . --xml -o ./build/gcovr-report.xml`
 
 ## valgrind
 
 Relancer l'analyse avec un export d'un fichier xml par test unitaire:
 
-valgrind --xml=yes --xml-file=./valgrind-report_rectangle.xml  
+valgrind --xml=yes --xml-file=.build//valgrind-report_rectangle.xml  
 
-`$ valgrind --xml=yes --xml-file=valgrind-report_rectangle.xml --leak-check=full --show-leak-kinds=all /home/user/work/Calcul_Aires/build/test_Rectangle `
+`$ valgrind --xml=yes --xml-file=./build/valgrind-report_rectangle.xml --leak-check=full --show-leak-kinds=all /home/user/work/Calcul_Aires/build/test_Rectangle `
 
-`$ valgrind --xml=yes --xml-file=valgrind-report_triangle.xml --leak-check=full --show-leak-kinds=all /home/user/work/Calcul_Aires/build/test_Triangle`
+`$ valgrind --xml=yes --xml-file=./build/valgrind-report_triangle.xml --leak-check=full --show-leak-kinds=all /home/user/work/Calcul_Aires/build/test_Triangle`
 
 ## sonar-scanner
 
@@ -57,25 +61,30 @@ préparer le fichier sonar-project.properties:
 ```
 
 # required metadata
-sonar.projectKey=Calcul_Aires
+sonar.projectKey=CxxPlugin:Calcul_Aires
 sonar.projectName=Calcul_Aires
 sonar.projectVersion=1.0
 sonar.language=c++
-sonar.profile=Sonar way
 
 # path to source directories (required)
-# sonar.projectDescription=Calcul_Aires - Demo
 sonar.sources=src
-sonar.cxx.include_directories=src/lib
 sonar.tests=tests/unittests
 
-# paths to the reports
-sonar.cxx.cppcheck.reportPath=cppcheck-report.xml
-sonar.cxx.rats.reportPath=rats-report.xml
-sonar.cxx.vera.reportPath=vera++-report.xml
-sonar.cxx.valgrind.reportPath=valgrind-report*.xml
-sonar.cxx.coverage.reportPath=gcovr-report.xml
+# path to the build artifact
+sonar.artifact.path=build/calcul_aires
 
+# paths to the reports
+sonar.cxx.cppcheck.reportPath=build/cppcheck-report.xml
+sonar.cxx.pclint.reportPath=build/pclint-report.xml
+sonar.cxx.coverage.reportPath=build/gcovr-report*.xml
+sonar.cxx.coverage.itReportPath=build/gcovr-report*.xml
+sonar.cxx.coverage.overallReportPath=build/gcovr-report*.xml
+sonar.cxx.valgrind.reportPath=build/valgrind-report.xml
+sonar.cxx.vera.reportPath=build/vera++-report.xml
+sonar.cxx.rats.reportPath=build/rats-report.xml
+sonar.cxx.xunit.reportPath=build/xunit-report*.xml
+
+sonar.cxx.includeDirectories=/usr/include/c++/4.8,/usr/include/i386-linux-gnu/c++/4.8,/usr/include,/usr/include/c++/4.8/tr1,/usr/include/linux,src
 ```
 
 `$ sonar-scanner`
