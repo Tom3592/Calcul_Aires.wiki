@@ -21,7 +21,7 @@ Ces logiciels doivent avoir été installés et configurés (versions utilisées
 - sonar-scanner (3.0.3.778)
 - cppcheck (1.80)
 - valgrind (3.11.0)
-- vera++ (1.3.0)
+- vera++ (1.3.0) avec un [utilitaire](https://github.com/SonarOpenCommunity/sonar-cxx/blob/master/sonar-cxx-plugin/src/tools/vera%2B%2BReport2checkstyleReport.perl) 
 - rats (2.4)
 - gcovr (3.3)
 
