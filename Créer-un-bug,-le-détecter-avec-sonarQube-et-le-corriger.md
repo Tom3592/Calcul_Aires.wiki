@@ -3,15 +3,15 @@
 * simuler à travers un scénario simple l'utilisation "au quotidien" de sonarQube
 * les étapes de ce scénario sont:
 ** créer une branche dans git afin de simuler
-*** une correction de code
-*** et le développement d'une fonctionnalité
+** - une correction de code
+** - et le développement d'une fonctionnalité
 ** sur cette branche, créer un bug de fuite mémoire
 ** le détecter avec les messages de sonarQube
 ** corriger le bug
 
 ## Pre-requis
 
-* la branche master a été téléchargée 
+* la branche master de [Calcul_Aires](https://github.com/ExemplesDev/Calcul_Aires.git) a été téléchargée 
 * la compilation et les outils qualité fonctionnent
 * le tableau sonarQube a été deja crée
 
@@ -59,7 +59,7 @@ $ git push origin 0.1
 
 ```
 
-## creation d'une fuite mémoire
+## Creation d'une fuite mémoire
 
 Imaginons le développement d'une nouvelle fonctionnalité:
 
@@ -74,7 +74,7 @@ TEST_F(TriangleTest, test_nouvelleFonction) {
 }
 ```
 
-Implémenantion avec bugs liés à la mémoire
+Implémentation avec bugs liés à la mémoire
 
 _Triangle.h_:
 ``` c++
@@ -106,11 +106,35 @@ $ ./build/test_Rectangle
 $ make sonar
 ```
 
-## détection du bug dans sonarQube
+## Détection du bug dans sonarQube
 
 Le tableau de bord de sonarQube affiche 3 bugs majeurs:
 
 ![](https://user-images.githubusercontent.com/34059576/33943378-35504d22-e019-11e7-88cb-90b330d5e04f.png)
 
-## résolution du bug
+## Résolution du bug
 
+Il suffit d'initialiser la variable _a_ et de supprimer le tableau _p_:
+
+_Triangle.cpp_
+
+``` c++
+int Triangle::nouvelleFonction () const {
+
+	int a=0;
+	int* p = new int[10000];
+	delete [] p;
+	
+	return a*largeur;
+
+};
+```
+Marquer le code correspondant apres s etre assuré que tous les tests unitaires se terminent avec succès et qu'il n'y a plus de bugs majeurs:
+
+
+```
+ $ git commit -a -m "corrections de la nouvelle fonction pour le triangle" 
+ $ git push
+ $ git tag -a 0.2 -m 'ajout d une nouvelle fonction'
+ $ git push origin 0.2
+```
