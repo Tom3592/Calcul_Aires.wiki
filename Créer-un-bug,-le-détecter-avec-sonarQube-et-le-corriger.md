@@ -2,15 +2,99 @@
 
 * simuler à travers un scénario simple l'utilisation "au quotidien" de sonarQube
 * les étapes de ce scénario sont:
-** créer une branche dans git afin de simuler le développement d'une fonctionnalité
+** créer une branche dans git afin de simuler
+*** une correction de code
+*** et le développement d'une fonctionnalité
 ** sur cette branche, créer un bug de fuite mémoire
 ** le détecter avec les messages de sonarQube
 ** corriger le bug
 
+## pre-requis
 
-## creation d'une branche temporaire
+* la branche master a été téléchargée 
+* la compilation et les outils qualité fonctionnent
+* le tableau sonarQube a été deja crée
+
+
+## creation d'une branche temporaire et correction d'un bug
+
+S'assurer que l'environnement git est à jour: `git status`
+Créer une branche et s'y placer: `git checkout -b des_corrections`
+
+Afin que le test unitaire TEST_F(TriangleTest, test_aire) se termine avec succes,
+mofifier la fonction Triangle::aire () dans triangle.cpp:
+
+``` c++
+int Triangle::aire () const {
+	int aire;
+
+	// Calcul corrigé !	
+	aire = largeur * hauteur / 2;
+
+	return aire; 
+};
+```
+S'assurer que la génération est OK et que tous les tests unitaires se terminent avec succès:
+
+```
+$ make
+$ ./build/test_Triangle
+$ ./build/test_Rectangle
+```
+
+Vérifier qu'il n'y a pas de bugs majeurs dans le tableau de bord SonarQube:
+
+` make sonar`
+
+Etiquetter cette configuration de fichiers dans une version "0.1" (qui sera "poussée" dans GitHub):
+```
+$ git commit -a -m "correction de l aire du triangle"
+$ git push
+
+$ git tag -a 0.1 -m 'tous les tests unitaires fonctionnent et aucun bug majeur !'
+$ git push --set-upstream origin des_corrections
+$ git push origin 0.1
+
+```
 
 ## creation d'une fuite mémoire
+
+Imaginons le développement d'une nouvelle fonctionnalité:
+
+1) ecrire le test unitaire: la fonction devrait retourner la valeur "0":
+
+_test_Triangle.cpp_:
+
+``` c++
+TEST_F(TriangleTest, test_nouvelleFonction) {
+	Triangle T1(0,0);
+	EXPECT_EQ(T1.nouvelleFonction(), 0);
+}
+```
+
+Implémenantion avec bugs liés à la mémoire
+
+_Triangle.h_:
+``` c++
+    int nouvelleFonction () const;
+```
+
+_Triangle.cpp_
+
+``` c++
+int Triangle::nouvelleFonction () const {
+
+	int a;
+	int* p = new int[10000];
+	// delete [] p;
+	
+	return a*largeur;
+
+};
+
+```
+
+
 
 ## détection du bug dans sonarQube
 
