@@ -44,9 +44,11 @@ Relancer l'analyse avec un export du fichier xml:
 
 Relancer l'analyse avec un export d'un fichier xml par test unitaire:
 
-`$ valgrind --xml=yes --xml-file=valgrind-report_rectangle.xml --leak-check=full --show-leak-kinds=all ./build/test_Rectangle`
+valgrind --xml=yes --xml-file=./valgrind-report_rectangle.xml  
 
-`$ valgrind --xml=yes --xml-file=valgrind-report_triangle.xml --leak-check=full --show-leak-kinds=all ./build/test_Triangle`
+`$ valgrind --xml=yes --xml-file=valgrind-report_rectangle.xml --leak-check=full --show-leak-kinds=all /home/user/work/Calcul_Aires/build/test_Rectangle `
+
+`$ valgrind --xml=yes --xml-file=valgrind-report_triangle.xml --leak-check=full --show-leak-kinds=all /home/user/work/Calcul_Aires/build/test_Triangle`
 
 ## sonar-scanner
 
