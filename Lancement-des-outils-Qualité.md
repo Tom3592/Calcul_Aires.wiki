@@ -93,7 +93,7 @@ sonar.cxx.includeDirectories=/usr/include/c++/4.8,/usr/include/i386-linux-gnu/c+
 
 Explorateur internet (par exemplefirefox) : adresse locale : [http://localhost:9000/dashboard?id=Calcul_Aires&did=1](http://localhost:9000/dashboard?id=Calcul_Aires&did=1)
 
-![Tableau de bord SonarQube](https://user-images.githubusercontent.com/34059576/33892754-ea88365c-df59-11e7-9116-0322cb491aac.png)
+![Tableau de bord SonarQube](https://user-images.githubusercontent.com/34059576/33934602-ad43962e-dff9-11e7-98c4-efa8f3ed1479.png)
 
 ## Toutes les commandes dans les cibles du Makefile
 
