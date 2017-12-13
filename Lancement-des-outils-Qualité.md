@@ -86,4 +86,15 @@ Explorateur internet (par exemplefirefox) : adresse locale : [http://localhost:9
 
 ![Tableau de bord SonarQube](https://user-images.githubusercontent.com/34059576/33892754-ea88365c-df59-11e7-9116-0322cb491aac.png)
 
+## Toutes les commandes dans les cibles du Makefile
 
+Il est courant d'utiliser le Makefile pour s'affranchir des commandes ci-dessus.
+Les cibles pour ce projet sont:
+* sonar_cppcheck
+* sonar_vera
+* sonar_rats
+* sonar_runtests
+* sonar_coverage
+* sonar_sonar
+
+Exemple: `$ make sonar_cppcheck` `make sonar_runtests` ou encore `$ make sonar-scanner` ...
