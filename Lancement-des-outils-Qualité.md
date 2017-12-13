@@ -88,7 +88,7 @@ Explorateur internet (par exemplefirefox) : adresse locale : [http://localhost:9
 
 ## Toutes les commandes dans les cibles du Makefile
 
-Il est courant d'utiliser le Makefile pour s'affranchir des commandes ci-dessus.
+Il est courant d'utiliser le [Makefile](https://github.com/ExemplesDev/Calcul_Aires/blob/master/Makefile) pour s'affranchir des commandes ci-dessus.
 Les cibles pour ce projet sont:
 * sonar_cppcheck
 * sonar_vera
