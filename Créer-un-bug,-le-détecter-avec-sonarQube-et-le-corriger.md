@@ -2,12 +2,12 @@
 
 * simuler à travers un scénario simple l'utilisation "au quotidien" de sonarQube
 * les étapes de ce scénario sont:
-** créer une branche dans git afin de simuler
-** - une correction de code
-** - et le développement d'une fonctionnalité
-** sur cette branche, créer un bug de fuite mémoire
-** le détecter avec les messages de sonarQube
-** corriger le bug
+  - créer une branche dans git 
+  - simuler une correction de code
+  - débuter le développement d'une fonctionnalité
+  - créer ensuite un bug de fuite mémoire
+  - le détecter avec les messages de sonarQube
+  - corriger le bug et s'assurer de la qualité du code final
 
 ## Pre-requis
 
